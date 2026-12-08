@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finns det ett helt rättvist valsystem?</title>
+            <!-- Tailwind CSS via CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+        <!-- Header -->
+        <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10 px-6 py-4">
+                <div class="max-w-4xl mx-auto flex justify-between items-center">
+                        <div>
+                                <h1 class="text-lg font-semibold tracking-tight text-emerald-400">Multi-Religion Legal & Electoral Assistant</h1>
+                                <p class="text-xs text-slate-400">Grounded via Cloudflare Workers AI & Vectorize</p>
+                        </div>
+                        <span class="text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-3 py-1 rounded-full font-medium">Live RAG Active</span>
+                </div>
+        </header>
+
+        <!-- Chat History Container -->
+        <main id="chat-container" class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-4 overflow-y-auto mb-24">
+                <!-- Initial Welcome Message -->
+                <div class="flex gap-4 bg-slate-900/80 border border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
+                        <div class="font-bold text-emerald-400 text-sm uppercase tracking-wider pt-0.5">AI</div>
+                        <div class="space-y-2 text-slate-300 text-sm leading-relaxed flex-1">
+                                <p>Welcome! Ask me anything regarding comparative multi-religious legal systems, personal status jurisdictions, or communal electoral frameworks.</p>
+                                <p class="text-xs text-slate-500">I search your indexed legal documents in real-time to provide grounded answers.</p>
+                        </div>
+                </div>
+        </main>
+<div style="max-width: 480px; margin: 2rem auto;">
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <button type="button" onclick="document.getElementById('substack-frame').src='https://multireligionvalsystem.substack.com/embed'" style="padding: 0.5rem 0.9rem; cursor: pointer;">
+            Multireligionvalsystem
+        </button>
+        <button type="button" onclick="document.getElementById('substack-frame').src='https://politicalpracticesinexile.substack.com/embed'" style="padding: 0.5rem 0.9rem; cursor: pointer;">
+            Political Practices in Exile
+        </button>
+    </div>
+
+    <iframe
+        id="substack-frame"
+        src="https://multireligionvalsystem.substack.com/embed"
+        title="Prenumerera på Substack"
+        width="100%"
+        height="320"
+        style="border: 1px solid #EEE; background: white; width: 100%;"
+        frameborder="0"
+        scrolling="no">
+    </iframe>
+</div>
+        <!-- Fixed Input Footer -->
+        <footer class="border-t border-slate-800 bg-slate-900/90 backdrop-blur p-4 fixed bottom-0 left-0 right-0 z-20">
+                <form id="chat-form" class="max-w-4xl mx-auto flex gap-3">
+                        <input
+                                type="text"
+                                id="user-input"
+                                placeholder="Ask about family laws, religious courts, or electoral seat quotas..."
+                                class="flex-1 bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                                required
+                                autocomplete="off"
+                        >
+                        <button
+                                type="submit"
+                                id="submit-btn"
+                                class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-xl transition-all text-sm flex items-center justify-center min-w-[100px] shadow-lg shadow-emerald-900/20"
+                        >
+                                Send
+                        </button>
+                </form>
+        </footer>
+
+        <!-- Client-side Chat Logic -->
+        <script>
+                const chatContainer = document.getElementById('chat-container');
+                const chatForm = document.getElementById('chat-form');
+                const userInput = document.getElementById('user-input');
+                const submitBtn = document.getElementById('submit-btn');
+
+                chatForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const query = userInput.value.trim();
+                        if (!query) return;
+
+                        // 1. Append User Message
+                        appendMessage('You', query, 'bg-slate-900 border border-slate-800 text-slate-100');
+                        userInput.value = '';
+                        userInput.disabled = true;
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Thinking...';
+
+                        // 2. Append Placeholder for AI Response
+                        const aiMessageDiv = appendMessage('AI', 'Searching vector database and compiling response...', 'bg-slate-900/50 border border-slate-800/60 text-slate-300 italic');
+                        const contentSpan = aiMessageDiv.querySelector('.message-content');
+
+                        try {
+                                // 3. Post query to Worker endpoint
+                                const response = await fetch('/api/chat', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ query })
+                                });
+
+                                const data = await response.json();
+
+                                if (data.success) {
+                                        contentSpan.classList.remove('italic');
+                                        contentSpan.innerHTML = formatResponse(data.answer);
+                                } else {
+                                        contentSpan.classList.remove('italic');
+                                        contentSpan.textContent = `Error: ${data.error || 'Failed to fetch response.'}`;
+                                }
+                        } catch (err) {
+                                contentSpan.classList.remove('italic');
+                                contentSpan.textContent = 'Network error: Failed to communicate with Cloudflare Worker.';
+                        } finally {
+                                userInput.disabled = false;
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = 'Send';
+                                userInput.focus();
+                        }
+                });
+
+                function appendMessage(sender, text, classes) {
+                        const div = document.createElement('div');
+                        div.className = `flex gap-4 rounded-xl p-4 sm:p-5 shadow-sm ${classes}`;
+                        const isUser = sender === 'You';
+                        div.innerHTML = `
+                                <div class="font-bold ${isUser ? 'text-blue-400' : 'text-emerald-400'} text-sm uppercase tracking-wider pt-0.5">${sender}</div>
+                                <div class="message-content space-y-2 flex-1 text-sm leading-relaxed text-slate-200">${escapeHtml(text)}</div>
+                        `;
+                        chatContainer.appendChild(div);
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                        return div;
+                }
+
+                function escapeHtml(text) {
+                        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+                        return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+                }
+
+                function formatResponse(text) {
+                        // Basic paragraph formatting for clean readability
+                        return text.split('\n').map(p => p ? `<p>${escapeHtml(p)}</p>` : '').join('');
+                }
+        </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        article {
+            background-color: #247719;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        section {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        h2 {
+            color: #111;
+            font-size: 1.45rem;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+        p {
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+        ul {
+            margin-top: 0;
+            margin-bottom: 14px;
+            padding-left: 22px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<article>
+    <section id="rattvist-valsystem">
+        <h2>Finns det ett helt rättvist valsystem?</h2>
+        <p>Den frågan har fått enorm uppmärksamhet och många sökningar på internet. Bland annat uppmärksammade <a href="https://www.aftonbladet.se" target="_blank" rel="noopener noreferrer">Aftonbladet</a> ämnet den 23 september 2010, där man bristfälligt svarade att Storbritannien är det tydligaste exemplet med sitt valsystem "first-past-the-post" (majoritetsval i enmansvalkretsar).</p>
+        <p>Ett helt rättvist valsystem kan emellertid uppnås genom:</p>
+        <ul>
+            <li><strong>Införande:</strong> Att införa ett Multireligionvalsystem i de länder som saknar kyrkoval eller motsvarande i sina trossamfund.</li>
+            <li><strong>Reformering:</strong> Att reformera kyrkovalet till ett Multireligionvalsystem i de länder som redan har kyrkoval.</li>
+        </ul>
+        <p>Multireligionvalsystemet fungerar på så sätt både som en konfliktlösningsmodell och som ett helt rättvist valsystem.</p>
+    </section>
+
+    <section id="demokrati-och-religionsfrihet">
+        <h2>Demokrati, religionsfrihet och kyrkovalsreformen</h2>
+        <p>Skälet till att dagens system brister är att man inte har beaktat förhållandet mellan religion och demokrati. Religionen är mycket äldre än demokratin, men det är demokratin som har garanterat att religionsfriheten gäller samtliga trossamfund i demokratiska länder.</p>
+        <p>Medan vissa kristna trossamfund – som de protestantiska i de nordiska länderna – har infört demokrati genom kyrkoval, motsätter sig andra samfund detta. Samtidigt kvarstår flera demokratiska utmaningar:</p>
+        <ul>
+            <li><strong>Religion i regeringsbildningen:</strong> Religionen utnyttjas vid regeringsbildning i de nordiska länderna och inom EU, exempelvis när ett religiöst parti som Kristdemokraterna (KD) i Sverige tilldelas utrikesministerposten.</li>
+            <li><strong>Ofullständig separation:</strong> De nordiska länderna har försökt genomföra en separation mellan stat och kyrka samt mellan religion och politik som ett steg i demokratiseringen av religionen, men har inte lyckats fullt ut.</li>
+        </ul>
+    </section>
+
+    <section id="religionskonflikter">
+        <h2>Historiska och pågående religionskonflikter</h2>
+        <p>Bristen på demokratisering inom trossamfunden och sammanblandningen av religion och politik har djupa konsekvenser:</p>
+        <ul>
+            <li>Historiska religionskrig som trettioåriga kriget och konflikten i Nordirland.</li>
+            <li>Den pågående konflikten mellan Israel och Palestina, som har pågått i 78 år. Där har religiösa fanatiker fått diktera freden i Mellanöstern, bland annat genom mordet på den israeliske premiärministern och fredspristagaren som deltog i framställandet av Osloavtalet.</li>
+        </ul>
+        <p>Tillsammans med ockupation och religiösa bosättare visar allt detta att inget land i världen i dag kan hävda att det har ett helt rättvist valsystem.</p>
+    </section>
+
+    <section id="sekularism-och-nobelpris">
+        <h2>Sekularism, talmannens roll och vägen framåt</h2>
+        <p>Frågor om sekularism, talmannens roll och regeringsbildningen handlar i grunden om makt och principer i svensk politik. Denna frågeställning ska därför också skickas till samtliga deltagare vid utdelningen av samtliga Nobelpris, både i Norge och i Sverige.</p>
+    </section>
+</article>
+
+</body>
+</html>
