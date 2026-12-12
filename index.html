@@ -210,5 +210,144 @@ Läs vidare om De Nya Svenskarna , Valet 2026 Sveriges riksdag 13 sep 2026 <li><
     title="Multireligionvalsystem AI Assistant">
   </iframe>
 </div>
+  </div> <img src="C:/Users/David/Pictures/folkmord-israel.webp" width="0" height="0" alt="">
+<div id="digital-weather-clock" aria-live="polite">
+  <div class="dwc-item">
+    <span class="dwc-label">Datum</span>
+    <span id="dwc-date" class="dwc-value">--</span>
+  </div>
+  <div class="dwc-divider"></div>
+  <div class="dwc-item">
+    <span class="dwc-label">Tid</span>
+    <span id="dwc-time" class="dwc-value">--:--:--</span>
+  </div>
+  <div class="dwc-divider"></div>
+  <div class="dwc-item">
+    <span class="dwc-label">Temperatur</span>
+    <span id="dwc-temp" class="dwc-value">Laddar...</span>
+  </div>
+</div>
+
+<style>
+  #digital-weather-clock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #111827;
+    color: #f9fafb;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    padding: 14px 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 620px;
+    margin: 16px auto;
+  }
+  .dwc-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 110px;
+  }
+  .dwc-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+  .dwc-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #38bdf8;
+  }
+  .dwc-divider {
+    width: 1px;
+    height: 32px;
+    background: #374151;
+  }
+  @media (max-width: 480px) {
+    .dwc-divider {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+//<![CDATA[
+  (function () {
+    // 1. Live Date & Time (Swedish format)
+    function updateDateTime() {
+      var now = new Date();
+      var dateOptions = {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      };
+      var timeOptions = {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      var dateEl = document.getElementById('dwc-date');
+      var timeEl = document.getElementById('dwc-time');
+      if (dateEl) dateEl.textContent = now.toLocaleDateString('sv-SE', dateOptions);
+      if (timeEl) timeEl.textContent = now.toLocaleTimeString('sv-SE', timeOptions);
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // 2. Live Temperature with Primary + Fallback API
+    var lat = 59.33;
+    var lon = 18.07;
+
+    function updateTemperature() {
+      var tempEl = document.getElementById('dwc-temp');
+      if (!tempEl) return;
+
+      // Primary: Open-Meteo (updated current=temperature_2m syntax)
+      var primaryUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '¤t=temperature_2m';
+
+      fetch(primaryUrl)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Primary API error');
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.current && typeof data.current.temperature_2m === 'number') {
+        tempEl.textContent = (Math.round(data.current.temperature_2m) + 0) + ' °C';
+          } else {
+            throw new Error('Invalid Open-Meteo payload');
+          }
+        })
+        .catch(function () {
+          // Fallback: wttr.in JSON endpoint
+          fetch('https://wttr.in/Stockholm?format=j1')
+            .then(function (res) {
+              if (!res.ok) throw new Error('Fallback API error');
+              return res.json();
+            })
+            .then(function (data) {
+              var tempC = data.current_condition[0].temp_C;
+            tempEl.textContent = (Number(tempC) + 0) + ' °C';
+            })
+            .catch(function (err) {
+              console.error('Weather widget error:', err);
+              tempEl.textContent = 'Ej tillgänglig';
+            });
+        });
+    }
+
+    updateTemperature();
+    setInterval(updateTemperature, 15 * 60 * 1000);
+  })();
+//]]>
+</script>
 </body>
 </html>
