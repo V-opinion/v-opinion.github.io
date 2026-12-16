@@ -4,73 +4,120 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stöd till Ukraina 2026 – Sverige, Danmark, Finland och EU</title>
-  <script src="https://plot.ly" charset="utf-8"></script>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      background-color: #ffffff;
-      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 30px 20px;
+      background-color: #f8f9fa;
+      color: #212529;
     }
-    .chart-container {
-      max-width: 900px;
+    .chart-card {
+      max-width: 860px;
       margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 1.4rem;
+    }
+    .subtitle {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .bar-row {
+      margin-bottom: 18px;
+    }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .bar-track {
+      width: 100%;
+      height: 30px;
+      background-color: #e9ecef;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: opacity 0.2s ease;
+    }
+    .bar-fill:hover {
+      opacity: 0.85;
+    }
+    .eu { width: 87.3%; background-color: #F5B800; }
+    .se { width: 11.4%; background-color: #1E5BB8; }
+    .dk { width: 3.9%;  background-color: #C8102E; }
+    .fi { width: 2.1%;  background-color: #003580; }
+    .footnote {
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: #666;
+      border-top: 1px solid #eee;
+      padding-top: 12px;
     }
   </style>
 </head>
 <body>
 
-  <div class="chart-container">
+  <div class="chart-card">
     <h2>Stöd till Ukraina 2026: Nordiska länder och EU</h2>
-    <div id="ukraine-aid-chart" style="width:100%; height:400px;"></div>
+    <div class="subtitle">Utbetalt och anslaget militärt samt civilt stöd (miljarder euro, €)</div>
+
+    <div class="bar-row">
+      <div class="bar-header">
+        <span>EU-institutioner (2026)</span>
+        <span>34,92 mdr €</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill eu" title="EU-institutioner: 34,92 mdr €"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-header">
+        <span>Sverige (2026)</span>
+        <span>4,56 mdr € (ca 52 mdr SEK)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill se" title="Sverige: 4,56 mdr € (ca 52 mdr SEK)"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-header">
+        <span>Danmark (2026)</span>
+        <span>1,56 mdr € (ca 11,6 mdr DKK)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill dk" title="Danmark: 1,56 mdr € (ca 11,6 mdr DKK)"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-header">
+        <span>Finland (2026)</span>
+        <span>0,84 mdr € (ca 840 milj. €)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill fi" title="Finland: 0,84 mdr €"></div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      Källa: Regeringskansliet, EU-kommissionen, Forsvarsministeriet (DK) och Försvarsministeriet (FI) (2026).
+    </div>
   </div>
-
-  <script>
-    const data = [
-      {
-        x: [34.92, 4.56, 1.56, 0.84],
-        y: [
-          'EU-institutioner (2026)',
-          'Sverige (2026)',
-          'Danmark (2026)',
-          'Finland (2026)'
-        ],
-        type: 'bar',
-        orientation: 'h',
-        text: ['34,92 mdr €', '4,56 mdr €', '1,56 mdr €', '0,84 mdr €'],
-        textposition: 'outside',
-        cliponaxis: false,
-        marker: {
-          color: ['#F5B800', '#1E5BB8', '#C8102E', '#003580']
-        },
-        hovertemplate: '<b>%{y}</b><br>Utbetalt/anslaget: <b>%{x:.2f} mdr €</b><extra></extra>'
-      }
-    ];
-
-    const layout = {
-      title: {
-        text: 'Utbetalt och anslaget stöd till Ukraina 2026 (mdr €)',
-        font: { size: 17 }
-      },
-      xaxis: {
-        title: 'Belopp (miljarder euro, €)',
-        ticksuffix: ' mdr €',
-        range: [0, 41]
-      },
-      yaxis: {
-        autorange: 'reversed',
-        automargin: true
-      },
-      margin: { l: 165, r: 75, t: 55, b: 60 }
-    };
-
-    const config = {
-      responsive: true,
-      displayModeBar: false
-    };
-
-    Plotly.newPlot('ukraine-aid-chart', data, layout, config);
-  </script>
 
 </body>
 </html>
