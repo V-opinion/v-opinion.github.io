@@ -5,31 +5,62 @@
   <div id="ukraine-aid-chart" style="width:100%; height:260px;"></div>
 </div>
 
+<!-- Plotly.js CDN -->
+<script src="https://plot.ly" charset="utf-8"></script>
+
+<div class="container my-4">
+  <div id="ukraine-aid-chart" style="width:100%; height:360px;"></div>
+</div>
+
 <script>
+  // 1. Sverige (del av den staplade stapeln för Sverige + EU)
   const traceSweden = {
-    x: [4.56],
-    y: ['Ukraina (2026)'],
+    x: [4.56, 0, 0],
+    y: ['Sverige + EU (2026)', 'Danmark (2026)', 'Finland (2026)'],
     name: 'Sverige (4,56 mdr €)',
     type: 'bar',
     orientation: 'h',
     marker: { color: '#1E5BB8' },
-    hovertemplate: '<b>Sverige</b><br>Utbetalt/anslaget 2026: <b>4,56 mdr €</b> (ca 52 mdr SEK)<br>Totalt stöd: 39,48 mdr €<extra></extra>'
+    hovertemplate: '<b>Sverige (2026)</b><br>Utbetalt/anslaget: <b>4,56 mdr €</b> (ca 52 mdr SEK)<br>Kombinerat med EU: 39,48 mdr €<extra></extra>'
   };
 
+  // 2. EU-institutioner (staplas ovanpå Sverige)
   const traceEU = {
-    x: [34.92],
-    y: ['Ukraina (2026)'],
+    x: [34.92, 0, 0],
+    y: ['Sverige + EU (2026)', 'Danmark (2026)', 'Finland (2026)'],
     name: 'EU-institutioner (34,92 mdr €)',
     type: 'bar',
     orientation: 'h',
     marker: { color: '#F5B800' },
-    hovertemplate: '<b>EU-institutioner</b><br>Utbetalt 2026: <b>34,92 mdr €</b><br>Totalt stöd: 39,48 mdr €<extra></extra>'
+    hovertemplate: '<b>EU-institutioner (2026)</b><br>Utbetalt: <b>34,92 mdr €</b><br>Kombinerat med Sverige: 39,48 mdr €<extra></extra>'
+  };
+
+  // 3. Danmark (egen stapel)
+  const traceDenmark = {
+    x: [0, 1.56, 0],
+    y: ['Sverige + EU (2026)', 'Danmark (2026)', 'Finland (2026)'],
+    name: 'Danmark (1,56 mdr €)',
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: '#C8102E' },
+    hovertemplate: '<b>Danmark (2026)</b><br>Utbetalt/paketerat: <b>1,56 mdr €</b> (ca 11,6 mdr DKK)<extra></extra>'
+  };
+
+  // 4. Finland (egen stapel)
+  const traceFinland = {
+    x: [0, 0, 0.84],
+    y: ['Sverige + EU (2026)', 'Danmark (2026)', 'Finland (2026)'],
+    name: 'Finland (0,84 mdr €)',
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: '#003580' },
+    hovertemplate: '<b>Finland (2026)</b><br>Utbetalt/paketerat: <b>0,84 mdr €</b> (ca 840 milj. €)<extra></extra>'
   };
 
   const layout = {
     title: {
-      text: 'Stöd till Ukraina 2026: Sverige och EU (mdr €)',
-      font: { size: 18 }
+      text: 'Stöd till Ukraina 2026: Sverige & EU, Danmark och Finland (mdr €)',
+      font: { size: 17 }
     },
     barmode: 'stack',
     xaxis: {
@@ -38,13 +69,14 @@
       rangemode: 'tozero'
     },
     yaxis: {
+      autorange: 'reversed',
       automargin: true
     },
     legend: {
       orientation: 'h',
-      y: -0.35
+      y: -0.28
     },
-    margin: { l: 110, r: 30, t: 50, b: 70 }
+    margin: { l: 145, r: 30, t: 55, b: 85 }
   };
 
   const config = {
@@ -52,5 +84,10 @@
     displayModeBar: false
   };
 
-  Plotly.newPlot('ukraine-aid-chart', [traceSweden, traceEU], layout, config);
+  Plotly.newPlot(
+    'ukraine-aid-chart',
+    [traceSweden, traceEU, traceDenmark, traceFinland],
+    layout,
+    config
+  );
 </script>
