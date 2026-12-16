@@ -1,0 +1,56 @@
+<!-- Plotly.js CDN (Fast-loading interactive charting library) -->
+<script src="https://plot.ly" charset="utf-8"></script>
+
+<div class="container my-4">
+  <div id="ukraine-aid-chart" style="width:100%; height:260px;"></div>
+</div>
+
+<script>
+  const traceSweden = {
+    x: [4.56],
+    y: ['Ukraina (2026)'],
+    name: 'Sverige (4,56 mdr €)',
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: '#1E5BB8' },
+    hovertemplate: '<b>Sverige</b><br>Utbetalt/anslaget 2026: <b>4,56 mdr €</b> (ca 52 mdr SEK)<br>Totalt stöd: 39,48 mdr €<extra></extra>'
+  };
+
+  const traceEU = {
+    x: [34.92],
+    y: ['Ukraina (2026)'],
+    name: 'EU-institutioner (34,92 mdr €)',
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: '#F5B800' },
+    hovertemplate: '<b>EU-institutioner</b><br>Utbetalt 2026: <b>34,92 mdr €</b><br>Totalt stöd: 39,48 mdr €<extra></extra>'
+  };
+
+  const layout = {
+    title: {
+      text: 'Stöd till Ukraina 2026: Sverige och EU (mdr €)',
+      font: { size: 18 }
+    },
+    barmode: 'stack',
+    xaxis: {
+      title: 'Belopp (miljarder euro, €)',
+      ticksuffix: ' mdr €',
+      rangemode: 'tozero'
+    },
+    yaxis: {
+      automargin: true
+    },
+    legend: {
+      orientation: 'h',
+      y: -0.35
+    },
+    margin: { l: 110, r: 30, t: 50, b: 70 }
+  };
+
+  const config = {
+    responsive: true,
+    displayModeBar: false
+  };
+
+  Plotly.newPlot('ukraine-aid-chart', [traceSweden, traceEU], layout, config);
+</script>
