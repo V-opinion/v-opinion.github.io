@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU 27 Member States: NATO, ccTLD & State Budgets</title>
+<style>
+  .eu-chart-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .eu-chart-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .eu-chart-header h2 {
+    color: #003399;
+    margin-bottom: 8px;
+  }
+  .eu-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .eu-chart-table th, .eu-chart-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .eu-chart-table th {
+    background-color: #003399;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .eu-chart-table tr:hover {
+    background-color: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-nato-yes { background-color: #dbeafe; color: #1e40af; }
+  .badge-nato-no { background-color: #fee2e2; color: #991b1b; }
+  .badge-cctld { background-color: #dcfce7; color: #166534; font-family: monospace; }
+  .budget-bar-bg {
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    height: 14px;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .budget-bar-fill {
+    background-color: #003399;
+    height: 100%;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="eu-chart-container">
+  <div class="eu-chart-header">
+    <h2>EU 27 Member States: NATO Membership, ccTLD & State Budgets</h2>
+    <p>Overview of all 27 EU countries, NATO status, ccTLDs, and general government annual expenditure (€ Billion).</p>
+  </div>
+  
+  <table class="eu-chart-table">
+    <thead>
+      <tr>
+        <th>EU Member State</th>
+        <th>NATO Member</th>
+        <th>Functional ccTLD</th>
+        <th>Annual Budget (€ Billion)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Austria</td><td><span class="badge badge-nato-no">No (Neutral)</span></td><td><span class="badge badge-cctld">.at (Active)</span></td><td>€250 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 12%;"></div></div></td></tr>
+      <tr><td>Belgium</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.be (Active)</span></td><td>€330 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 16%;"></div></div></td></tr>
+      <tr><td>Bulgaria</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.bg (Active)</span></td><td>€40 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 2%;"></div></div></td></tr>
+      <tr><td>Croatia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.hr (Active)</span></td><td>€35 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 2%;"></div></div></td></tr>
+      <tr><td>Cyprus</td><td><span class="badge badge-nato-no">No</span></td><td><span class="badge badge-cctld">.cy (Active)</span></td><td>€13 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Czechia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.cz (Active)</span></td><td>€115 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 6%;"></div></div></td></tr>
+      <tr><td>Denmark</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.dk (Active)</span></td><td>€170 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 8%;"></div></div></td></tr>
+      <tr><td>Estonia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.ee (Active)</span></td><td>€18 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Finland</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.fi (Active)</span></td><td>€150 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 7%;"></div></div></td></tr>
+      <tr><td>France</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.fr (Active)</span></td><td>€1,600 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 78%;"></div></div></td></tr>
+      <tr><td>Germany</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.de (Active)</span></td><td>€2,050 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 100%;"></div></div></td></tr>
+      <tr><td>Greece</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.gr (Active)</span></td><td>€110 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 5%;"></div></div></td></tr>
+      <tr><td>Hungary</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.hu (Active)</span></td><td>€95 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 5%;"></div></div></td></tr>
+      <tr><td>Ireland</td><td><span class="badge badge-nato-no">No (Neutral)</span></td><td><span class="badge badge-cctld">.ie (Active)</span></td><td>€125 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 6%;"></div></div></td></tr>
+      <tr><td>Italy</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.it (Active)</span></td><td>€1,100 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 54%;"></div></div></td></tr>
+      <tr><td>Latvia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.lv (Active)</span></td><td>€16 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Lithuania</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.lt (Active)</span></td><td>€25 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Luxembourg</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.lu (Active)</span></td><td>€33 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 2%;"></div></div></td></tr>
+      <tr><td>Malta</td><td><span class="badge badge-nato-no">No (Neutral)</span></td><td><span class="badge badge-cctld">.mt (Active)</span></td><td>€7.5 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Netherlands</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.nl (Active)</span></td><td>€470 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 23%;"></div></div></td></tr>
+      <tr><td>Poland</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.pl (Active)</span></td><td>€380 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 18%;"></div></div></td></tr>
+      <tr><td>Portugal</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.pt (Active)</span></td><td>€125 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 6%;"></div></div></td></tr>
+      <tr><td>Romania</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.ro (Active)</span></td><td>€120 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 6%;"></div></div></td></tr>
+      <tr><td>Slovakia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.sk (Active)</span></td><td>€55 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 3%;"></div></div></td></tr>
+      <tr><td>Slovenia</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.si (Active)</span></td><td>€30 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 1%;"></div></div></td></tr>
+      <tr><td>Spain</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.es (Active)</span></td><td>€680 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 33%;"></div></div></td></tr>
+      <tr><td>Sweden</td><td><span class="badge badge-nato-yes">Yes</span></td><td><span class="badge badge-cctld">.se (Active)</span></td><td>€310 B <div class="budget-bar-bg"><div class="budget-bar-fill" style="width: 15%;"></div></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
