@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rfp.multireligionvalsystem.eu.org/sitemap.xml
