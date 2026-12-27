@@ -3,7 +3,7 @@
 
   <!-- Main Page for Global Tillämpning -->
   <url>
-    <loc>https://mre.multireligionvalsystem.eu.org/global-tillampning/</loc>
+    <loc>https://www.multireligionvalsystem.eu.org/global-tillampning/</loc>
     <lastmod>2023-10-27</lastmod> <!-- Change to today's date or last updated date -->
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +11,7 @@
 
   <!-- Example Subpage 1 (Replace with your actual subpage) -->
   <url>
-    <loc>https://mre.multireligionvalsystem.eu.org/global-tillampning/om-oss/</loc>
+    <loc>https://www.multireligionvalsystem.eu.org/global-tillampning/om-oss/</loc>
     <lastmod>2023-10-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -19,7 +19,7 @@
 
   <!-- Example Subpage 2 (Replace with your actual subpage) -->
   <url>
-    <loc>https://mre.multireligionvalsystem.eu.org/global-tillampning/tjanster/</loc>
+    <loc>https://www.multireligionvalsystem.eu.org/global-tillampning/tjanster/</loc>
     <lastmod>2023-10-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -27,7 +27,7 @@
 
   <!-- Example Subpage 3 (Replace with your actual subpage) -->
   <url>
-    <loc>https://mre.multireligionvalsystem.eu.org/global-tillampning/kontakt/</loc>
+    <loc>https://www.multireligionvalsystem.eu.org/global-tillampning/kontakt/</loc>
     <lastmod>2023-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
